@@ -13,7 +13,7 @@ val gavBaseVersion: String by extra
 
 /**
  * 版本策略见 gav.gradle.kts：
- * 开发阶段 `0.1.0-alpha-01-<commit 短哈希>-<时间戳>`；发布使用纯版本号 `0.1.0-alpha-01`。
+ * 开发阶段 `0.1.0-<commit 短哈希>-<时间戳>`；正式发布使用纯版本号 `0.1.0`。
  */
 val gavVersion: String by extra
 
@@ -82,13 +82,13 @@ mavenPublishing {
   )
 
   pom {
-    name.set("EF-Core Android")
+    name.set("EF-Core Android Extensions")
     configurePomMetadata()
   }
 }
 
 fun MavenPom.configurePomMetadata() {
-  description.set("Android utilities for EF-Core (views, viewbinding, rv, mvi).")
+  description.set("Android extensions for EF-Core (views, viewbinding, rv, mvi).")
   inceptionYear.set("2024")
   url.set("https://github.com/waxw/EF-Core")
 

@@ -146,7 +146,8 @@
 ### Phase 8: core KMP 与 core-android 模块迁移
 - **Status:** complete
 - Actions taken:
-  - 将 0.0.5 通过 PR #37 合入 main，并从合并后的 main 创建 `feature_kmp`；KMP 迁移预发布版本更新为 `0.1.0-alpha-01`。
+  - 将 0.0.5 通过 PR #37 合入 main，并从合并后的 main 创建 `feature_kmp`；KMP 大版本迁移使用 `0.1.0` 版本线。
+  - 提交 `47311b73fc0934d0f1b8a61c43b39f703386cad2` 对应的 `0.1.0-alpha-01` 是首个 KMP 预发布版本，保留 tag 用于追溯公开制品。
   - 读取项目结构、Gradle 配置、平台 import、Kotlin 风格和架构参考。
   - 确认 `:core` 的 JVM 专属 API 边界及 `:core-compose` 的 Android-only 属性。
   - 确认保留用户已有的 README、base extensions 和 TaskRunner 移植规范改动。
@@ -176,3 +177,14 @@
   - 测试报告合计 131 tests：core 每个平台 43，core-android 1，app 1；全部 0 skipped/failure/error，core-compose 无测试源码。
   - 将 KMP 生成的根目录 `.kotlin/` 加入 `.gitignore`。
   - Kotlin 2.0 对本机 Xcode 26.6 输出兼容性范围警告，但 iOS 编译、链接和测试均成功；未添加 suppress 配置。
+
+## Session: 2026-12-04
+
+### Phase 9: KMP Android publication 命名调整
+- **Status:** complete
+- Actions taken:
+  - KMP `core` 改用默认 Android target，平台制品由 `core-androidcore` 调整为 `core-android`。
+  - 独立 Android 扩展模块由 `core-android` 调整为 `core-android-extensions`，同步 Gradle 项目依赖、GAV 映射和使用文档。
+  - 当前开发基准版本更新为 `0.1.0`。
+  - Android、Desktop、iOS Simulator ARM64 测试及 iOS ARM64/x64 主源码编译通过，共 131 tests，0 failure/error/skipped。
+  - Maven Local 开发产物验证通过：生成 `core-android` 与 `core-android-extensions`，未生成新的 `core-androidcore`。

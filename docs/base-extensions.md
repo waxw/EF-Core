@@ -45,5 +45,5 @@ val polled = TaskRunner
 
 ## MVI 契约（`com.miyako.mvi`）
 
-`UiState` / `UiEffect` / `UiAction` 三个 marker 接口，配合 core-android 的
+`UiState` / `UiEffect` / `UiAction` 三个 marker 接口，配合 core-android-extensions 的
 `MviViewModel` 与 core-ksp 的代码生成使用，见 [mvi-ksp.md](mvi-ksp.md)。

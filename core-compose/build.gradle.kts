@@ -15,7 +15,7 @@ val gavBaseVersion: String by extra
 
 /**
  * 版本策略见 gav.gradle.kts：
- * 开发阶段 `0.1.0-alpha-01-<commit 短哈希>-<时间戳>`；发布使用纯版本号 `0.1.0-alpha-01`。
+ * 开发阶段 `0.1.0-<commit 短哈希>-<时间戳>`；正式发布使用纯版本号 `0.1.0`。
  */
 val gavVersion: String by extra
 
@@ -57,9 +57,9 @@ android {
 }
 
 dependencies {
-  // 复用 core-android 的 bubble 逻辑（BubbleManager/BubbleView/BubbleSpec），
+  // 复用 core-android-extensions 的 bubble 逻辑（BubbleManager/BubbleView/BubbleSpec），
   // 作为公开 API 暴露给 Compose 调用方
-  api(project(":core-android"))
+  api(project(":core-android-extensions"))
 
   implementation(platform(libs.compose.bom))
   implementation(libs.compose.runtime)

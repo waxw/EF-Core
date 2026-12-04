@@ -22,6 +22,6 @@ dependencyResolutionManagement {
 rootProject.name = "EF-Core"
 include(":app")
 include(":core")
-include(":core-android")
+include(":core-android-extensions")
 include(":core-compose")
 include(":core-ksp")

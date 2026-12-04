@@ -7,9 +7,9 @@
 ## 依赖
 
 ```kotlin
-implementation("io.github.waxw:core-android:0.1.0-alpha-01")
+implementation("io.github.waxw:core-android-extensions:0.1.0")
 // 或源码模块
-implementation(project(":core-android"))
+implementation(project(":core-android-extensions"))
 ```
 
 ## 基本用法

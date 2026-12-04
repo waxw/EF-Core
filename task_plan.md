@@ -1,7 +1,7 @@
 # Task Plan: TaskRunner 与 KMP 模块迁移
 
 ## Goal
-完成 EF-Core TaskRunner 契约，并将 `core` 迁移为 KMP、`core-ui` 重命名为 `core-android`，通过 Android、Desktop 与 iOS 编译和单元测试验证。
+完成 EF-Core TaskRunner 契约，并将 `core` 迁移为 KMP、Android 扩展模块重命名为 `core-android-extensions`，通过 Android、Desktop 与 iOS 编译和单元测试验证。
 
 ## Current Phase
 Complete
@@ -54,11 +54,11 @@ Complete
 - [x] 更新规格与进度文档
 - **Status:** complete
 
-### Phase 8: core KMP 与 core-android 模块迁移
-- [x] 从已合并 0.0.5 的 main 创建 `feature_kmp`，将预发布版本提升为 `0.1.0-alpha-01`
+### Phase 8: core KMP 与 Android 扩展模块迁移
+- [x] 从已合并 0.0.5 的 main 创建 `feature_kmp`，将 KMP 大版本迁移基准更新为 `0.1.0`
 - [x] 确认 KMP target、发布配置和 JVM 专属 API 边界
 - [x] 将 `:core` 转为 Kotlin Multiplatform，并迁移 source set
-- [x] 将 `:core-ui` 重命名为 `:core-android`，同步依赖与文档
+- [x] 将 Android 扩展模块重命名为 `:core-android-extensions`，同步依赖与文档
 - [x] 静态检查模块引用、源码平台依赖和 diff
 - [x] 经用户确认后运行最小 Gradle 构建与测试
 - **Status:** complete

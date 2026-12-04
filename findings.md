@@ -63,12 +63,13 @@
 - 多个 `retryOn` 的按顺序 OR 短路语义已有公开行为测试覆盖。
 
 ## 2026-09-03 KMP Migration Findings
-- `0.0.5` 已通过 PR #37 合入 `main`；KMP 迁移独立放在 `feature_kmp`，预发布版本提升为 `0.1.0-alpha-01`。
-- 用户决定将现有 `:core` 原地迁移为 KMP，并将 `:core-ui` 重命名为 `:core-android`。
+- `0.0.5` 已通过 PR #37 合入 `main`；KMP 大版本迁移在 `0.1.0` 版本线上继续开发。
+- `0.1.0-alpha-01` 已从提交 `47311b73fc0934d0f1b8a61c43b39f703386cad2` 发布，是 `0.1.0` 的首个 KMP 预发布版本；对应 tag 保留用于源码与公开制品追溯。
+- 用户决定将现有 `:core` 原地迁移为 KMP，并将 Android 扩展模块命名为 `:core-android-extensions`。
 - `:core` 的公共逻辑大部分可进入 `commonMain`；当前 JVM 专属点是 `java.util.Locale`/`javaClass`、`AtomicBoolean`/`synchronized`、`System.nanoTime`/`System.currentTimeMillis`。
-- 当前 `:core-compose` 通过 `ComponentActivity`、`ComposeView` 和 `api(project(":core-ui"))` 复用 Android View 气泡，因此本轮保持 Android Compose 模块，只更新对 `:core-android` 的依赖。
+- 当前 `:core-compose` 通过 `ComponentActivity`、`ComposeView` 和 `api(project(":core-android-extensions"))` 复用 Android View 气泡，因此保持为 Android Compose 模块。
 - 当前 `:core-ksp` 是 JVM 构建工具，且 Dispatcher runtime 使用 JVM reflection，本轮不迁移为 KMP。
-- KMP 默认 Android target 会派生 `core-android` 平台制品，与重命名后的 Android UI 模块坐标冲突；KMP target 使用 `androidCore` 名称规避冲突，公共依赖入口仍为 `io.github.waxw:core`。
+- KMP 使用默认 Android target，派生平台制品 `core-android`；独立 Android 扩展模块使用 `core-android-extensions`，避免坐标冲突。公共依赖入口仍为 `io.github.waxw:core`。
 - TaskRunner 使用 `kotlin.time.TimeSource.Monotonic` 计算 duration；墙上时间通过 `currentTimeMillis()` expect/actual 提供。
 - 为保持现有 one-shot 与配置冻结并发契约，公共实现使用 `kotlinx.atomicfu` 的原子值和同步锁，不降级为普通 Boolean。
 - Android、Desktop JVM、iOS Simulator ARM64 的 `core` 公共测试均为 43/43 通过；iOS device ARM64 与 Simulator x64 主源码也编译通过。
