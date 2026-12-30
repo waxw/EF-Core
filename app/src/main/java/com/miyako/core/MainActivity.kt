@@ -1,6 +1,7 @@
 package com.miyako.core
 
 import android.content.Context
+import android.content.SharedPreferences
 import android.graphics.Color as AndroidColor
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
@@ -34,14 +35,23 @@ import com.miyako.core.bubble.showBubble
 import com.miyako.compose.bubble.showBubble as composeShowBubble
 import com.miyako.core.databinding.ActivityMainBinding
 import com.miyako.core.dp as coreDp
+import com.miyako.core.kcp.ScopedKey
+import com.miyako.core.kcp.scopedKey
 import com.miyako.core.rv.ScaffoldBody
 import kotlinx.coroutines.delay
+
+@ScopedKey("set_language")
+private var SharedPreferences.languageCode: String?
+  get() = getString(scopedKey, "")
+  set(value) {
+    edit().putString(scopedKey, value).commit()
+  }
 
 class MainActivity : AppCompatActivity() {
   private val sp by unsafeLazy { getSharedPreferences("language", MODE_PRIVATE) }
 
   override fun attachBaseContext(newBase: Context?) {
-    val language = newBase?.getSharedPreferences("language", MODE_PRIVATE)?.getString("set_language", "")
+    val language = newBase?.getSharedPreferences("language", MODE_PRIVATE)?.languageCode
     "language: $language".debugLog()
     val base = newBase?.changeLanguage(language) ?: newBase
     super.attachBaseContext(base)
@@ -298,7 +308,7 @@ class MainActivity : AppCompatActivity() {
     if (this.changeLanguage(code) != null) {
       "success: $code".debugLog()
     }
-    sp.edit().putString("set_language", code).commit()
+    sp.languageCode = code
     recreate()
   }
 }
