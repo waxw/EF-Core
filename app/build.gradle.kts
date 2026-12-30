@@ -61,6 +61,9 @@ dependencies {
   implementation(project(":core-compose"))
   implementation(project(":core-ksp"))
   ksp(project(":core-ksp"))
+  compileOnly(project(":core-kcp"))
+  testCompileOnly(project(":core-kcp"))
+  add("kotlinCompilerPluginClasspath", project(":core-kcp"))
 
   // ComposeBubble 演示用
   implementation(platform(libs.compose.bom))

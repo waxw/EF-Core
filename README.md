@@ -1,6 +1,6 @@
 # EF-Core
 
-Kotlin 基础工具库集合：Kotlin Multiplatform 核心 + Android 扩展 + Jetpack Compose 扩展 + KSP 代码生成。
+Kotlin 基础工具库集合，包含 Kotlin Multiplatform 核心、Android 扩展、Jetpack Compose 扩展、KSP 代码生成和 K2 编译器插件。
 
 ## 模块
 
@@ -10,6 +10,7 @@ Kotlin 基础工具库集合：Kotlin Multiplatform 核心 + Android 扩展 + Je
 | `:core-android-extensions` | Android Library | View 扩展（`dp`/`sp`/圆角/多语言）、协程扩展（`launchMain`/launchIO 等）、TextView 富文本扩展、`rv`（Scaffold 列表）、`viewbinding`（BaseActivity/BaseFragment/BaseDialogFragment）、`MviViewModel`、[应用内气泡（View）](docs/bubble.md)、`Debuger`（debug/release 变体） | `io.github.waxw:core-android-extensions` |
 | `:core-compose` | Android Compose | [ComposeBubble](docs/compose-bubble.md)：复用 core-android-extensions 气泡逻辑的 Compose 适配层 | `io.github.waxw:core-compose` |
 | `:core-ksp` | JVM（KSP 处理器） | [MVI 注解与代码生成](docs/mvi-ksp.md)（@DispatchAction/@DelegateDispatch） | `io.github.waxw:core-ksp` |
+| `:core-kcp` | JVM（K2 编译器插件） | 在属性访问器、函数和 lambda 内将 `scopedKey` 替换为 `@ScopedKey` 的值 | 仓库内使用 |
 
 ## 环境要求
 
@@ -44,6 +45,42 @@ ksp("io.github.waxw:core-ksp:0.1.0")
 
 > Compose 注意：`:core-compose` 的 Compose 依赖是 `implementation` 作用域，
 > 调用方需自行应用 `org.jetbrains.kotlin.plugin.compose` 并声明 compose BOM 与所需依赖。
+
+### 在 Kotlin 2.0.0 模块中使用 `@ScopedKey`
+
+将 `:core-kcp` 加到使用注解的模块的源码编译类路径和 Kotlin 编译器插件类路径。
+
+```kotlin
+dependencies {
+  compileOnly(project(":core-kcp"))
+  add("kotlinCompilerPluginClasspath", project(":core-kcp"))
+}
+```
+
+在使用 MMKV 的代码中，可以复用现有的持久化 key。
+
+```kotlin
+import com.miyako.core.kcp.ScopedKey
+import com.miyako.core.kcp.scopedKey
+
+@ScopedKey("pref_should_show_creation_guide")
+var shouldShowTxt2ImgGuide: Boolean
+  get() = mmkv.decodeBool(scopedKey, false)
+  set(value) {
+    mmkv.encode(scopedKey, value)
+  }
+```
+
+将注解写在函数或 lambda 上，函数体中的 `scopedKey` 会在编译时替换为对应的字符串。
+
+```kotlin
+@ScopedKey("function_key")
+fun readFunctionKey() = scopedKey
+
+val readLambdaKey = @ScopedKey("lambda_key") { scopedKey }
+```
+
+运行 `./gradlew :core-kcp:test` 可以验证扩展属性读写、函数和 lambda 中的 key 替换。
 
 ## 文档
 
